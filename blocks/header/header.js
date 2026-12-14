@@ -96,6 +96,11 @@ export default async function decorate(block) {
   const navPath = navMeta ? new URL(navMeta, window.location).pathname : '/nav';
   const fragment = await loadFragment(navPath);
 
+  if (!fragment?.firstElementChild) {
+    block.closest('header')?.setAttribute('hidden', '');
+    return;
+  }
+
   // decorate nav DOM
   block.textContent = '';
   const nav = document.createElement('nav');
@@ -112,7 +117,7 @@ export default async function decorate(block) {
   const brandLink = navBrand.querySelector('.button');
   if (brandLink) {
     brandLink.className = '';
-    brandLink.closest('.button-container').className = '';
+    brandLink.closest('.button-wrapper, .button-container')?.classList.remove('button-wrapper', 'button-container');
   }
 
   const navSections = nav.querySelector('.nav-sections');
